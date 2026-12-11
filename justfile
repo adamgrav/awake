@@ -9,13 +9,24 @@ default:
 build:
     swift build
 
+# Render App/AppIcon.svg into .build/AppIcon.icns
+icon:
+    rm -rf .build/AppIcon.iconset
+    mkdir -p .build/AppIcon.iconset
+    for size in 16 32 128 256 512; do \
+      rsvg-convert -w "$size" -h "$size" App/AppIcon.svg -o ".build/AppIcon.iconset/icon_${size}x${size}.png"; \
+      rsvg-convert -w "$((size * 2))" -h "$((size * 2))" App/AppIcon.svg -o ".build/AppIcon.iconset/icon_${size}x${size}@2x.png"; \
+    done
+    /usr/bin/iconutil -c icns .build/AppIcon.iconset -o .build/AppIcon.icns
+
 # Build Awake.app into .build
-app:
+app: icon
     swift build -c release --product Awake
     rm -rf .build/Awake.app
-    mkdir -p .build/Awake.app/Contents/MacOS
+    mkdir -p .build/Awake.app/Contents/MacOS .build/Awake.app/Contents/Resources
     cp "$(swift build -c release --show-bin-path)/Awake" .build/Awake.app/Contents/MacOS/
     cp App/Info.plist .build/Awake.app/Contents/
+    cp .build/AppIcon.icns .build/Awake.app/Contents/Resources/
     /usr/bin/codesign --force --sign "${AWAKE_SIGNING_IDENTITY:--}" .build/Awake.app
 
 # Build and open Awake.app, quitting a running copy first

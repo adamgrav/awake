@@ -47,6 +47,7 @@
             swift-format
             apple-sdk_26
             just
+            librsvg
           ])
           ++ self.checks.${system}.pre-commit.enabledPackages;
       };

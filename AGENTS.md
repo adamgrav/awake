@@ -14,7 +14,7 @@ Awake keeps a Mac from idle sleep, from a cup in the menu bar: an open-source al
 
 - `Sources/Awake/main.swift`: the app: the status item, its menu, preferences and timed runs.
 - `Sources/Awake/Power.swift`: the power assertions and the battery.
-- `App/Info.plist`: the bundle's plist. `just app` builds `.build/Awake.app`, signed ad hoc unless `AWAKE_SIGNING_IDENTITY` names an identity, set in the environment or an untracked `.env`; `just run` also opens it.
+- `App/Info.plist`: the bundle's plist. `App/AppIcon.svg`: the app icon, a steady light; `just icon` renders it to `AppIcon.icns` with `rsvg-convert` and `iconutil`, and `just app` bundles it. `just app` builds `.build/Awake.app`, signed ad hoc unless `AWAKE_SIGNING_IDENTITY` names an identity, set in the environment or an untracked `.env`; `just run` also opens it.
 
 ## Code
 

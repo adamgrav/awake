@@ -15,20 +15,19 @@ icon:
     set -euo pipefail
     rm -rf .build/AppIcon.iconset
     mkdir -p .build/AppIcon.iconset
-    render_icon() {
-      local pixels=$1 css=''
-      if ((pixels <= 32)); then
+    # Select detail by point size so 1x and Retina share the same drawing.
+    for size in 16 32 128 256 512; do
+      css=''
+      if ((size <= 32)); then
         css='.fine, #foot { display: none } .tiny { display: inline }
              #handle { stroke-width: 44 } #saucer { stroke-width: 36 }'
-      elif ((pixels == 64)); then
+      elif ((size <= 128)); then
         css='.fine { display: none } .medium { display: inline }'
       fi
-      rsvg-convert -w "$pixels" -h "$pixels" --stylesheet <(echo "$css") \
-        App/AppIcon.svg -o ".build/AppIcon.iconset/icon_$2.png"
-    }
-    for size in 16 32 128 256 512; do
-      render_icon "$size" "${size}x${size}"
-      render_icon "$((size * 2))" "${size}x${size}@2x"
+      base=".build/AppIcon.iconset/icon_${size}x${size}"
+      rsvg-convert -w "$size" -h "$size" --stylesheet <(echo "$css") App/AppIcon.svg -o "$base.png"
+      rsvg-convert -w "$((size * 2))" -h "$((size * 2))" --stylesheet <(echo "$css") \
+        App/AppIcon.svg -o "$base@2x.png"
     done
     /usr/bin/iconutil -c icns .build/AppIcon.iconset -o .build/AppIcon.icns
 

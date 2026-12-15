@@ -4,7 +4,7 @@ Awake keeps your Mac from going to sleep, from a cup in the menu bar. It's an op
 
 ## What it does
 
-- **Click the cup** to keep the Mac awake (filled cup) or let it sleep again (outline).
+- **Click the cup** to keep the Mac awake (filled cup with steam) or let it sleep again (outline).
 - **Right-click** (or Option-click) for the menu: keep awake indefinitely or for 5 minutes to 5 hours. A plain click starts the duration you last picked.
 - **Allow Display to Sleep** keeps only the system awake, so downloads and builds carry on with the screen off.
 - **Turn Off Below 10% Battery**, on by default, so a forgotten session doesn't drain a laptop.

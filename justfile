@@ -11,11 +11,24 @@ build:
 
 # Render App/AppIcon.svg into .build/AppIcon.icns
 icon:
+    #!/usr/bin/env bash
+    set -euo pipefail
     rm -rf .build/AppIcon.iconset
     mkdir -p .build/AppIcon.iconset
-    for size in 16 32 128 256 512; do \
-      rsvg-convert -w "$size" -h "$size" App/AppIcon.svg -o ".build/AppIcon.iconset/icon_${size}x${size}.png"; \
-      rsvg-convert -w "$((size * 2))" -h "$((size * 2))" App/AppIcon.svg -o ".build/AppIcon.iconset/icon_${size}x${size}@2x.png"; \
+    render_icon() {
+      local pixels=$1 css=''
+      if ((pixels <= 32)); then
+        css='.fine, #foot { display: none } .tiny { display: inline }
+             #handle { stroke-width: 44 } #saucer { stroke-width: 36 }'
+      elif ((pixels == 64)); then
+        css='.fine { display: none } .medium { display: inline }'
+      fi
+      rsvg-convert -w "$pixels" -h "$pixels" --stylesheet <(echo "$css") \
+        App/AppIcon.svg -o ".build/AppIcon.iconset/icon_$2.png"
+    }
+    for size in 16 32 128 256 512; do
+      render_icon "$size" "${size}x${size}"
+      render_icon "$((size * 2))" "${size}x${size}@2x"
     done
     /usr/bin/iconutil -c icns .build/AppIcon.iconset -o .build/AppIcon.icns
 

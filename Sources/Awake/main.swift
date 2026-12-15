@@ -247,12 +247,43 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     } else {
       tip = "Awake until turned off"
     }
-    let image = NSImage(
-      systemSymbolName: isOn ? "cup.and.saucer.fill" : "cup.and.saucer",
-      accessibilityDescription: isOn ? "Awake" : "Sleeping normally")
-    image?.isTemplate = true
-    button.image = image
+    button.image = cup(awake: isOn)
     button.toolTip = tip
+  }
+
+  /// Double shot. The bowl stays put as it fills and the two curls of steam appear.
+  private func cup(awake: Bool) -> NSImage {
+    let image = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { _ in
+      NSColor.black.set()
+      let cup = NSBezierPath()
+      cup.lineCapStyle = .round
+      cup.lineJoinStyle = .round
+      cup.lineWidth = 1.55
+      cup.appendArc(withCenter: NSPoint(x: 7.5, y: 8.5), radius: 6.5, startAngle: 0, endAngle: 180)
+      cup.close()
+      if awake {
+        cup.fill()
+        for start in [NSPoint(x: 5.35, y: 1.25), NSPoint(x: 9.65, y: 2.1)] {
+          cup.move(to: start)
+          cup.curve(
+            to: NSPoint(x: start.x, y: 5.85), controlPoint1: NSPoint(x: start.x + 1.85, y: 3.4),
+            controlPoint2: NSPoint(x: start.x - 1.85, y: 4))
+        }
+      }
+
+      // Handle
+      cup.move(to: NSPoint(x: 14, y: 8.5))
+      cup.line(to: NSPoint(x: 14.75, y: 8.5))
+      cup.curve(
+        to: NSPoint(x: 13, y: 13.8), controlPoint1: NSPoint(x: 18.5, y: 8.5),
+        controlPoint2: NSPoint(x: 17.35, y: 13.8))
+      cup.line(to: NSPoint(x: 11.75, y: 13.8))
+      cup.stroke()
+      return true
+    }
+    image.isTemplate = true
+    image.accessibilityDescription = awake ? "Awake" : "Sleeping normally"
+    return image
   }
 }
 

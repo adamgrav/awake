@@ -1,21 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- The macOS app icon grid: an 824-point rounded square centred on a 1024 canvas; macOS adds
-       its own edge and shadow. The artwork is drawn on a 100-unit square. `just icon` renders
-       this to AppIcon.icns. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1024 1024">
+  <!-- Fine print, from the Countermatter Awake poster. The icon recipe switches
+       to fewer, heavier strokes at 64 pixels and below. -->
   <defs>
-    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2d3240"/>
-      <stop offset="1" stop-color="#111318"/>
-    </linearGradient>
-    <radialGradient id="glow">
-      <stop offset="0" stop-color="#ffd57e" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#ffd57e" stop-opacity="0"/>
-    </radialGradient>
+    <path id="curl" d="M0 613C-99 506 85 450 0 343"/>
+    <g id="steam" fill="none">
+      <g class="fine" stroke-width="6">
+        <use xlink:href="#curl" x="-30"/>
+        <use xlink:href="#curl" x="-18"/>
+        <use xlink:href="#curl" x="-6"/>
+        <use xlink:href="#curl" x="6"/>
+        <use xlink:href="#curl" x="18"/>
+        <use xlink:href="#curl" x="30"/>
+      </g>
+      <g class="medium" display="none" stroke-width="12">
+        <use xlink:href="#curl" x="-24"/>
+        <use xlink:href="#curl"/>
+        <use xlink:href="#curl" x="24"/>
+      </g>
+      <use class="tiny" display="none" xlink:href="#curl" stroke-width="43"/>
+    </g>
   </defs>
-  <g transform="translate(100 100) scale(8.24)">
-    <rect width="100" height="100" rx="22.5" fill="url(#ground)"/>
-    <!-- A steady light: a sleeping Mac's light pulses, this one stays on. -->
-    <circle cx="50" cy="50" r="28" fill="url(#glow)"/>
-    <circle cx="50" cy="50" r="9" fill="#ffd57e"/>
+
+  <!-- 824-point rounded square on the macOS icon grid. -->
+  <rect x="100" y="100" width="824" height="824" rx="185.4" fill="#163ec7"/>
+  <g transform="translate(512 512) scale(1.02176) translate(-397.5 -642.5)" fill="#fff1d2">
+    <use xlink:href="#steam" x="276" stroke="#ffaf36"/>
+    <use xlink:href="#steam" x="373" stroke="#fff1d2"/>
+    <use xlink:href="#steam" x="470" stroke="#ffaf36"/>
+
+    <circle id="handle" cx="602" cy="713" r="89" fill="none" stroke="#fff1d2" stroke-width="32"/>
+    <path d="M141 661a236 236 0 0 0 472 0Z"/>
+
+    <!-- Concentric elliptical arcs on the shaded side of the bowl. -->
+    <g fill="none" stroke="#163ec7">
+      <path class="fine" stroke-width="2"
+            d="M598.0 709.1A225 223 0 0 1 450.1 877.9
+                  M591.1 707.4A218 214 0 0 1 447.8 869.4
+                  M584.2 705.7A211 205 0 0 1 445.5 860.9
+                  M577.3 704.0A204 196 0 0 1 443.3 852.4
+                  M570.5 702.3A197 187 0 0 1 441.0 843.9
+                  M563.6 700.6A190 178 0 0 1 438.7 835.3
+                  M556.7 698.9A183 169 0 0 1 436.4 826.8
+                  M549.8 697.2A176 160 0 0 1 434.2 818.3
+                  M543.0 695.5A169 151 0 0 1 431.9 809.8
+                  M536.1 693.8A162 142 0 0 1 429.6 801.3
+                  M529.2 692.1A155 133 0 0 1 427.3 792.8
+                  M522.3 690.4A148 124 0 0 1 425.1 784.3
+                  M515.5 688.7A141 115 0 0 1 422.8 775.8
+                  M508.6 687.0A134 106 0 0 1 420.5 767.3
+                  M501.7 685.3A127 97 0 0 1 418.2 758.7
+                  M494.8 683.6A120 88 0 0 1 416.0 750.2
+                  M488.0 681.9A113 79 0 0 1 413.7 741.7
+                  M481.1 680.2A106 70 0 0 1 411.4 733.2"/>
+      <path class="medium" display="none" stroke-width="7.2"
+            d="M598.0 709.1A225 223 0 0 1 450.1 877.9
+                  M573.2 703.0A199.8 190.6 0 0 1 441.9 847.3
+                  M548.5 696.9A174.6 158.2 0 0 1 433.7 816.6
+                  M523.7 690.8A149.4 125.8 0 0 1 425.5 786.0
+                  M499.0 684.6A124.2 93.4 0 0 1 417.3 755.3"/>
+    </g>
+
+    <ellipse cx="377" cy="660" rx="241" ry="47"/>
+    <ellipse cx="377" cy="660" rx="231" ry="37" fill="#171c55"/>
+
+    <g stroke="#ffaf36">
+      <path id="saucer" d="M88 908H664" stroke-width="20"/>
+      <path id="foot" d="M145 934H607" stroke-width="8"/>
+    </g>
   </g>
 </svg>

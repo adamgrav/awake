@@ -2,7 +2,7 @@
   description = "Awake: keep your Mac awake from the menu bar";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
 
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
